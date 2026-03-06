@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Censo de Recicladores | JUNRECA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --secondary: #27ae60;
+            --accent: #f1c40f;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .header p { color: #94a3b8; }
+
+        section {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary);
+        }
+
+        h2 { font-size: 1.2rem; color: var(--accent); margin-top: 0; display: flex; align-items: center; gap: 10px; }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        label { display: block; margin-bottom: 8px; font-weight: 400; color: #cbd5e1; font-size: 0.9rem; }
+
+        input[type="text"], input[type="email"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2); }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .sub-label { font-size: 0.8rem; color: #64748b; margin-top: -5px; margin-bottom: 10px; }
+
+        @media (max-width: 600px) { .container { padding: 20px; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Censo de Recicladores ♻️</h1>
+        <p>JUNRECA: Reciclamos para la vida</p>
+         
+    </div>
+
+    <form action="https://formspree.io/f/mqedwoyn" method="POST">
+        
+        <section>
+            <h2>1️⃣ Datos Personales</h2>
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" name="Nombre Completo" required>
+            </div>
+            <div class="grid-inputs">
+                <div class="form-group">
+                    <label>Edad</label>
+                    <input type="number" name="Edad" required>
+                </div>
+                <div class="form-group">
+                    <label>Sexo</label>
+                    <select name="Sexo">
+                         <option value="inicio">Selecciona</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Dirección</label>
+                <input type="text" name="Dirección" required>
+            </div>
+            <div class="grid-inputs">
+                <div class="form-group">
+                    <label>Teléfono de contacto</label>
+                    <input type="text" name="Teléfono de contacto" required>
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" name="Correo electrónico">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>2️⃣ Núcleo Familiar</h2>
+            <label>¿Cuántas personas conforman su núcleo familiar?</label>
+            <div class="checkbox-group">
+                <label class="check-item"><input type="radio" name="¿Cuántas personas conforman su núcleo familiar?d" value="1"> 1</label>
+                <label class="check-item"><input type="radio" name="¿Cuántas personas conforman su núcleo familiar?" value="2"> 2</label>
+                <label class="check-item"><input type="radio" name="¿Cuántas personas conforman su núcleo familiar?" value="3"> 3</label>
+                <label class="check-item"><input type="radio" name="¿Cuántas personas conforman su núcleo familiar?" value="4"> 4</label>
+                <label class="check-item"><input type="radio" name="¿Cuántas personas conforman su núcleo familiar"? value="5+"> 5 o más</label>
+            </div>
+            <br>
+            <label>¿Quiénes son los miembros del núcleo familiar? (puedes marcar todos los que apliquen)</label>
+            <div class="checkbox-group">
+                <label class="check-item"><input type="checkbox" name="¿Quiénes son los miembros del núcleo familiar?" value="Padres"> Padres/Madres</label>
+                <label class="check-item"><input type="checkbox" name="¿Quiénes son los miembros del núcleo familiar?" value="Hijos-Menores"> Hijos e Hijas (menores de 18 años)</label>
+                <label class="check-item"><input type="checkbox" name="¿Quiénes son los miembros del núcleo familiar?" value="Hijos-Adultos"> Hijos e Hijas (Adultos)</label>
+                <label class="check-item"><input type="checkbox" name="¿Quiénes son los miembros del núcleo familiar?" value="Abuelos"> Abuelos</label>
+            </div>
+            <input type="text" name="Otros Miembros" placeholder="Otros (especificar)" style="margin-top:10px">
+        </section>
+
+        <section>
+            <h2>3️⃣ Tipo de Material que Reciclas</h2>
+            <p class="sub-label">Selecciona los que manejas con frecuencia</p>
+            <div class="checkbox-group">
+                <label class="check-item"><input type="checkbox" name="Material plastico" value="Si"> Plástico (botella, bolsas, etc.)  </label>
+                <label class="check-item"><input type="checkbox" name="Material papel" value="Si"> Papel/Cartón</label>
+                <label class="check-item"><input type="checkbox" name="Material vidrio" value="Si"> Vidrio</label>
+                <label class="check-item"><input type="checkbox" name="Material metal" value="Si"> Metal  (latas, aluminio, hierro) </label>
+                <label class="check-item"><input type="checkbox" name="Material electronicos" value="Si"> Electrónicos  (celulares, laptops) </label>
+                <label class="check-item"><input type="checkbox" name="mat_textiles" value="Si"> Textiles</label>
+            </div>
+            <input type="text" name="Otros Materiales" placeholder="Otros (especificar)" style="margin-top:10px">
+        </section>
+
+        <section>
+            <h2>4️⃣ Cantidad Reciclada</h2>
+          <p class="sub-label">a) (Por semana aproximado)</p>
+            <div class="grid-inputs">
+                <div class="form-group">
+                    <label>Plástico (kg)</label>
+                    <input type="number" name="Plástico (kg) (Por semana aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Papel y Cartón (kg)</label>
+                    <input type="number" name="Papel y Cartón (kg) (Por semana aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Vidrio (kg)</label>
+                    <input type="number" name="Vidrio (kg) (Por semana aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Metal (kg)</label>
+                    <input type="number" name="Metal (kg) (Por semana aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Electrónicos (Piezas)</label>
+                    <input type="text" name="Electrónicos (Piezas) (Por semana aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Textiles (metros cuadrados)</label>
+                    <input type="text" name="Textiles (metros cuadrados) (Por semana aproximado)">
+                </div>
+            </div>
+            <p class="sub-label"> b) Por mes (aproximado)  </p>
+            <div class="grid-inputs">
+                <div class="form-group">
+                    <label>Plástico (kg)</label>
+                    <input type="number" name="Plástico (kg) (Por mes aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Papel y Cartón (kg)</label>
+                    <input type="number" name="Papel y Cartón (kg) (Por mes aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Vidrio (kg)</label>
+                    <input type="number" name="Vidrio (kg) (Por mes aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Metal (kg)</label>
+                    <input type="number" name="Metal (kg) (Por mes aproximado)">
+                </div>
+                <div class="form-group">
+                    <label>Electrónicos (Piezas)</label>
+                    <input type="text" name="Electrónicos (Piezas) (Por mes aproximado)">
+                </div>
+            </div>
+
+            <label>Si no manejas pesos exactos, puedes usar estás categorías: </label>
+            <div class="checkbox-group">
+                <label class="check-item"><input type="radio" name="volumen o pesos exactos" value="Poco"> Poco</label>
+                <label class="check-item"><input type="radio" name="volumen o pesos exactos" value="Moderado"> Moderado</label>
+                <label class="check-item"><input type="radio" name="volumen o pesos exactos" value="Mucho"> Mucho</label>
+            </div>
+        </section>
+
+        <section>
+            <h2>5️⃣ Atención Social</h2>
+            <div class="form-group">
+                <label>¿Recibes atención social actualmente?</label>
+                <select name="¿Recibes atención social actualmente?">
+                     <option value="inicio">Selecciona</option>
+                    <option value="No">No</option>
+                    <option value="Si">Sí</option>
+                </select>
+            </div>
+
+            <label>¿Qué tipo de apoyo social recibes?  </label>
+             <input type="text" name="¿Qué tipo de apoyo social recibes?" placeholder="Escribe aqui tu respuesta aqui" style="margin-top:10px">
+
+            <label>JUNRECA te ofrece, atención social en las siguientes areas, cual te gustaría recibir? </label>
+            <div class="checkbox-group">
+                <label class="check-item"><input type="checkbox" name="Atención social" value="Bienestar"> Programas de Salud y Bienestar</label>
+                <label class="check-item"><input type="checkbox" name="Atención social" value="Oftalmologia"> Oftalmología</label>
+                <label class="check-item"><input type="checkbox" name="Atención social" value="Ayuda Tecnica"> Ayuda Tecnica</label>
+                <label class="check-item"><input type="checkbox" name="Atención social" value="Ginecologia"> Ginecología </label>
+                <label class="check-item"><input type="checkbox" name="Atención social" value="Odontologia"> Odontología</label>
+                <label class="check-item"><input type="checkbox" name="Atención social" value="Psicologia"> Psicología</label>
+                     <label class="check-item"><input type="checkbox" name="Atención social" value="Ninguno"> Ninguno</label>
+
+
+            </div>
+            <input type="text" name="otros" placeholder="Otros (especificar)" style="margin-top:10px">
+        </section>
+
+        <section>
+            <h2>6️⃣ Programas de JUNRECA en los que te gustaría participar</h2>
+            <div class="form-group">
+                <label>Yo Reciclo para la vida;  Programa para incentivar la práctica individual de reciclaje.</label>
+                <select name="Yo Reciclo para la vida">
+                     <option value="No">Selecciona</option>
+                    <option value="Interesado">✅ Sí, me interesa</option>
+                    <option value="No interesado">❌ No por ahora</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label> Mi Comuna recicla para la vida;  Iniciativa comunitaria para mejorar la gestión de residuos locales y crear espacios verdes reutilizados.</label>
+                <select name="Mi Comuna recicla para la vida">
+                     <option value="No">Selecciona</option>
+                    <option value="Interesado">✅ Sí, me interesa</option>
+                    <option value="No interesado">❌ No por ahora</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Mi Escuela Recicla para la vida;  Programa educativo para escuelas que promueve el reciclaje entre estudiantes y docentes.</label>
+                <select name="Mi Escuela Recicla para la vida">
+                    <option value="No">Selecciona</option>
+                    <option value="Interesado">✅ Sí, me interesa</option>
+                    <option value="No interesado">❌ No por ahora</option>
+                </select>
+            </div>
+        </section>
+
+        <button type="submit" class="btn-submit">Enviar Encuesta</button>
+    </form>
+</div>
+
+
+</body></html>
